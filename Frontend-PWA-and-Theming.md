@@ -1,0 +1,59 @@
+# Frontend, PWA, and Theming
+
+## Application shell
+
+The React route tree is wrapped by three providers:
+
+1. `ThemeProvider` manages appearance preferences.
+2. `PwaProvider` manages installability, installed state, connectivity, and service-worker registration.
+3. `AuthProvider` manages Cognito identity and session state.
+
+Protected application routes render inside a responsive `Layout` component.
+
+## Android-style mobile navigation
+
+On phone-sized screens, the primary destinations are shown in a fixed five-item bottom bar:
+
+- Home
+- Tasks
+- Calendar
+- Modules
+- More
+
+The active destination uses a Material-style pill indicator. The More sheet contains planning/admin links when available, install controls, sign-out, theme selection, and background controls. Safe-area environment variables prevent controls from colliding with display cutouts or gesture areas.
+
+Desktop screens retain a persistent left sidebar.
+
+## Theme behavior
+
+The theme preference can be `light`, `dark`, or `system`. The value is persisted in local storage. System mode listens for operating-system color-scheme changes and updates without a reload.
+
+The resolved theme updates:
+
+- Root `data-theme`
+- Browser `color-scheme`
+- PWA/browser theme color
+- Shared surface, border, text, and muted-color variables
+
+## Background behavior
+
+Background preferences are independently persisted and support:
+
+- Default theme background
+- Solid-color presets
+- Custom solid color
+- Gradient presets
+- Custom two-color gradient
+- Local PNG, JPEG, WebP, or GIF image
+
+Values are validated before they are applied. Local images are limited to 1.5 MB and stored as a local data URL; they are not uploaded to the backend. Image backgrounds receive a theme-aware overlay so application surfaces remain readable.
+
+## PWA behavior
+
+The manifest defines standalone display, app identity, icons, and task/calendar shortcuts. The service worker caches the shell and same-origin static assets. Navigation falls back to the cached application shell when the network is unavailable.
+
+The service worker deliberately excludes API and authentication requests from caching.
+
+## Install behavior
+
+Where supported, the browser install event is captured and exposed through the desktop sidebar and mobile More sheet. Installed and online states are observed by the PWA context. iOS metadata and touch icons support Add to Home Screen behavior where the standard install event is unavailable.
