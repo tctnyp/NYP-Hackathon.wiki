@@ -7,7 +7,8 @@ The serverless backend is organized by capability:
 - Task create, read, update, and delete handlers
 - Module management
 - Dashboard aggregation
-- Account profile operations
+- Account profile, profile-picture, password-capability, and provider-connection operations
+- Discord OpenID Connect bridge protocol endpoints
 - Institution, school, class, and enrollment catalogs
 - Administrator user management
 - Post-confirmation account initialization
@@ -48,6 +49,11 @@ SK = MODULE#<module-id>
 Subtasks are stored under their parent task key prefix. Reminder records associate a task with a reminder time, delivery mode, message, sent state, and timestamps.
 
 ## Priority scoring
+
+
+## Discord OIDC transaction records
+
+The Discord bridge uses a dedicated pay-per-request DynamoDB table keyed by a SHA-256 token hash. Records are typed as authorization state, authorization code, or short-lived access token and carry an `expires_at` TTL. Raw state/code/access values and Discord provider tokens are not persisted. State and authorization-code records are deleted when consumed.
 
 Task writes compute a deterministic priority score from deadline urgency, difficulty, grade weight, estimated effort, and progress. Dashboard handlers use task state and deadlines to derive summaries.
 

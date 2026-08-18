@@ -7,6 +7,11 @@ Academic Tasks uses a React single-page application as the user interface and an
 ```text
 Browser / installed PWA
         |
+        | Cognito Hosted UI + PKCE
+        +------> Google
+        |
+        +------> Discord OIDC bridge ------> Discord OAuth 2.0
+        |
         | Cognito ID token
         v
 API Gateway + Cognito authorizer
@@ -21,8 +26,8 @@ DynamoDB       SNS / scheduled reminder processing
 ## Frontend responsibilities
 
 - Render authenticated and public routes.
-- Manage Cognito tokens and refresh expired sessions.
-- Present tasks, modules, dashboards, calendars, and administrator tools.
+- Manage Cognito tokens, PKCE, social callback state, and refresh expired sessions.
+- Present tasks, modules, dashboards, calendars, Account Settings, and administrator tools.
 - Store non-sensitive appearance preferences locally.
 - Generate calendar exports entirely in the browser.
 - Provide an installable PWA shell and mobile navigation.
@@ -33,7 +38,8 @@ DynamoDB       SNS / scheduled reminder processing
 - Scope task and module records to the authenticated user.
 - Validate request bodies and required fields.
 - Compute task priority scores and dashboard aggregates.
-- Maintain account, catalog, enrollment, and administrator operations.
+- Maintain account profiles, provider links, catalog, enrollment, and administrator operations.
+- Provide the narrowly-scoped Discord OIDC discovery, JWKS, authorization, token, and userinfo protocol endpoints.
 - Process scheduled reminders.
 
 ## Data boundaries

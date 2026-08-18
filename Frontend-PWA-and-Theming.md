@@ -2,13 +2,14 @@
 
 ## Application shell
 
-The React route tree is wrapped by three providers:
+The React route tree is wrapped by four providers:
 
 1. `ThemeProvider` manages appearance preferences.
 2. `PwaProvider` manages installability, installed state, connectivity, and service-worker registration.
-3. `AuthProvider` manages Cognito identity and session state.
+3. `AuthProvider` manages Cognito identity, PKCE, and session state.
+4. `AccountProvider` loads profile, connection, and password-capability data.
 
-Protected application routes render inside a responsive `Layout` component.
+Protected application routes render inside a responsive `Layout` component. `/account/settings` also has a narrowly-scoped public wrapper for Discord OIDC callbacks whose state starts with `oidc.*`; ordinary settings access remains protected.
 
 ## Android-style mobile navigation
 
@@ -20,13 +21,13 @@ On phone-sized screens, the primary destinations are shown in a fixed five-item 
 - Modules
 - More
 
-The active destination uses a Material-style pill indicator. The More sheet contains planning/admin links when available, install controls, sign-out, theme selection, and background controls. Safe-area environment variables prevent controls from colliding with display cutouts or gesture areas.
+The active destination uses a Material-style pill indicator. The More sheet contains account, planning/admin links when available, install controls, and sign-out. The account row is clickable and displays the current profile name/picture. Safe-area environment variables prevent controls from colliding with display cutouts or gesture areas.
 
 Desktop screens retain a persistent left sidebar.
 
 ## Theme behavior
 
-The theme preference can be `light`, `dark`, or `system`. The value is persisted in local storage. System mode listens for operating-system color-scheme changes and updates without a reload.
+Theme and background controls are presented in Account Settings rather than the global layout. The theme preference can be `light`, `dark`, or `system`. The value is persisted in local storage. System mode listens for operating-system color-scheme changes and updates without a reload.
 
 The resolved theme updates:
 

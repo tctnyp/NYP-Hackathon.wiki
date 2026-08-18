@@ -9,11 +9,12 @@ Academic Tasks is a browser-based academic workload manager backed by serverless
 - [Calendar Integration](Calendar-Integration)
 - [Backend and Data Model](Backend-and-Data-Model)
 - [Authentication and Authorization](Authentication-and-Authorization)
+- [Discord Social Authentication](Discord-Social-Authentication)
 - [Branch and Release Policy](Branch-and-Release-Policy)
 
 ## Product scope
 
-The application supports task and module organization, deadline and progress tracking, dashboard summaries, reminders, calendar interoperability, mobile-first navigation, and administrator controls.
+The application supports task and module organization, deadline and progress tracking, dashboard summaries, reminders, calendar interoperability, mobile-first navigation, Account Settings, Google/Discord sign-in, and immutable sole-administrator controls.
 
 `dev` also carries experimental planning endpoints. Those endpoints are intentionally absent from the final production source on `main`.
 
