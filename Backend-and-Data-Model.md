@@ -13,7 +13,7 @@ The serverless backend is organized by capability:
 - Post-confirmation account initialization
 - Scheduled reminder checks
 
-Development additionally retains experimental planning handlers; production excludes them.
+`dev` additionally retains experimental planning handlers; the final production source on `main` excludes them.
 
 ## Shared utilities
 
@@ -51,6 +51,6 @@ Subtasks are stored under their parent task key prefix. Reminder records associa
 
 Task writes compute a deterministic priority score from deadline urgency, difficulty, grade weight, estimated effort, and progress. Dashboard handlers use task state and deadlines to derive summaries.
 
-## Production reduction
+## Main production reduction
 
-Production contains no experimental planning routes, handler bundles, frontend clients, or recommendation-cache schema. This keeps the deployed surface aligned with approved production behavior.
+The final production source on `main` contains no experimental planning routes, handler bundles, frontend clients, or recommendation-cache schema. This keeps the deployed surface aligned with approved behavior.

@@ -26,7 +26,7 @@ Administrator handlers require membership in the configured Cognito administrato
 - Calendar provider credentials are never requested.
 - Custom background images remain local to the browser.
 - The service worker does not cache API responses or authentication traffic.
-- Production excludes experimental planning endpoints and related schema.
+- The final production source on `main` excludes experimental planning endpoints and related schema.
 - Environment-specific identifiers belong in private runtime configuration, not committed source.
 
 ## Sign-out

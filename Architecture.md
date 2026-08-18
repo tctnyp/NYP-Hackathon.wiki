@@ -46,4 +46,4 @@ The PWA caches only the application shell and static assets. API responses and a
 
 ## Branch-specific architecture
 
-The development branch retains an experimental planning API surface. Production removes those routes, handlers, frontend calls, cache schemas, and documentation. See [Branch and Release Policy](Branch-and-Release-Policy).
+The `dev` branch retains an experimental planning API surface. The final production source on `main` removes those routes, handlers, frontend calls, cache schemas, and documentation. See [Branch and Release Policy](Branch-and-Release-Policy).

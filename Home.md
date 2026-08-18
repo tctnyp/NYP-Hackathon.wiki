@@ -15,7 +15,7 @@ Academic Tasks is a browser-based academic workload manager backed by serverless
 
 The application supports task and module organization, deadline and progress tracking, dashboard summaries, reminders, calendar interoperability, mobile-first navigation, and administrator controls.
 
-Development also carries experimental planning endpoints. Those endpoints are intentionally absent from production.
+`dev` also carries experimental planning endpoints. Those endpoints are intentionally absent from the final production source on `main`.
 
 ## Documentation boundary
 

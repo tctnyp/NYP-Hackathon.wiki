@@ -1,8 +1,8 @@
 # Branch and Release Policy
 
-## `development`
+## `dev`
 
-The development branch is the active feature and integration workspace. It currently contains:
+The `dev` branch is the active feature and integration workspace. It currently contains:
 
 - PWA and mobile application-shell work
 - Android-style bottom navigation
@@ -14,15 +14,11 @@ Experimental behavior can change or be removed before promotion.
 
 ## `main`
 
-Main is the shared integration baseline. Dependency and workflow updates are integrated here before branch-specific promotion.
-
-## `production`
-
-Production contains the approved reduced runtime surface. Experimental planning routes, handlers, frontend clients, cache schemas, and related documentation are excluded.
+The `main` branch is the approved final production source. Experimental planning routes, handlers, frontend clients, cache schemas, and related documentation are excluded.
 
 ## Change isolation
 
-Branch-specific work is prepared in separate Git worktrees so production reductions cannot accidentally remove development features and development UI work cannot leak into production.
+Development and final production work are prepared in separate Git worktrees so production reductions cannot accidentally remove `dev` features and experimental UI work cannot leak into `main`.
 
 ## Validation expectations
 
@@ -37,4 +33,4 @@ Relevant changes are checked with:
 
 ## Documentation policy
 
-The repository keeps one concise `README.md` per branch. In-depth public architecture and feature behavior live in this wiki. Installation, deployment, credentials, account identifiers, and private hosting procedures are not published.
+The repository keeps one concise `README.md` on each branch. In-depth public architecture and feature behavior live in this wiki. Installation, deployment, credentials, account identifiers, and private hosting procedures are not published.
