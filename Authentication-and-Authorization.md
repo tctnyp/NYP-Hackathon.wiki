@@ -49,6 +49,12 @@ Authenticated users can manage display name, full name, a validated small profil
 - Primary provider identities cannot disconnect their only sign-in method.
 - Provider client secrets and tokens are never sent to the frontend.
 
+## Separate Google Calendar consent
+
+Calendar auto-sync is not a Cognito sign-in scope. A Google-linked user explicitly starts a separate `calendar.*` flow that requires recent Cognito authentication, offline `calendar.events` consent, the same verified email and Google subject, and a one-time purpose-bound state. The resulting refresh credential is AES-256-GCM encrypted in an isolated table; only safe status reaches Account Settings.
+
+Google identity disconnect is blocked until Calendar synchronization is disabled and managed-event cleanup succeeds. See [Google Calendar Synchronization](Google-Calendar-Synchronization).
+
 ## Route protection
 
 Public routes cover registration, verification, sign-in, password recovery, Cognito callback handling, and the narrowly-scoped Discord OIDC handoff. Application routes render through `ProtectedRoute`. Administrator pages require an additional administrator predicate.

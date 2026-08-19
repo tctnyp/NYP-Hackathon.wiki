@@ -7,7 +7,7 @@ The React route tree is wrapped by four providers:
 1. `ThemeProvider` manages appearance preferences.
 2. `PwaProvider` manages installability, installed state, connectivity, and service-worker registration.
 3. `AuthProvider` manages Cognito identity, PKCE, and session state.
-4. `AccountProvider` loads profile, connection, and password-capability data.
+4. `AccountProvider` loads profile, identity connections, password capability, and safe Google Calendar synchronization status; it routes `calendar.*` callbacks to the isolated Calendar API.
 
 Protected application routes render inside a responsive `Layout` component. `/account/settings` also has a narrowly-scoped public wrapper for Discord OIDC callbacks whose state starts with `oidc.*`; ordinary settings access remains protected.
 
@@ -21,7 +21,7 @@ On phone-sized screens, the primary destinations are shown in a fixed five-item 
 - Modules
 - More
 
-The active destination uses a Material-style pill indicator. The More sheet contains account, planning/admin links when available, install controls, and sign-out. The account row is clickable and displays the current profile name/picture. Safe-area environment variables prevent controls from colliding with display cutouts or gesture areas.
+The active destination uses a Material-style pill indicator. The More sheet contains Account, conditional Admin, install controls when available, and sign-out. The account row is clickable and displays the current profile name/picture. Safe-area environment variables prevent controls from colliding with display cutouts or gesture areas.
 
 Desktop screens retain a persistent left sidebar.
 

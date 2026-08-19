@@ -25,9 +25,11 @@ On compatible mobile browsers, the app uses the Web Share API to offer the `.ics
 
 The Calendar page can also export the entire active agenda as one `.ics` file.
 
-## Google Calendar
+## Google Calendar (default)
 
-Google export opens the Google Calendar template endpoint with URL-encoded title, UTC date range, and task details. The user reviews and saves the event in Google Calendar.
+Google Calendar is the first/default manual action. It opens the Google Calendar template endpoint with URL-encoded title, UTC date range, and task details so the user can review and save one event.
+
+Google-linked users can separately opt into automatic synchronization from Account Settings. This explicit consent requests only Calendar event access and is not added to normal Google sign-in. Automatic updates use an encrypted server-side refresh credential, DynamoDB task streams, deterministic owned event IDs, and scheduled reconciliation. See [Google Calendar Synchronization](Google-Calendar-Synchronization).
 
 ## Microsoft Outlook
 
@@ -35,4 +37,4 @@ Outlook export opens the Outlook calendar compose deep link with ISO start/end t
 
 ## Privacy
 
-Calendar files and provider URLs are generated in the browser. The application does not send calendar credentials to the backend and does not request direct write access to a user's Google or Microsoft account.
+Manual ICS, Google template, and Outlook links are generated in the browser and require no provider credential. Automatic Google Calendar access is optional and separate: refresh credentials are encrypted in an isolated backend table, access tokens exist only in Lambda memory, and APIs return safe status only. The worker verifies private ownership markers before modifying or deleting an event and never touches unrelated Calendar entries.
